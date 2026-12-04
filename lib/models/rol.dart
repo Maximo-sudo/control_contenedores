@@ -11,5 +11,5 @@ enum Rol {
   final IconData icono;
 
   bool get esSupervisor => this == Rol.supervisor;
-  Rol get otro => esSupervisor ? Rol.supervisor : Rol.trabajador;
+  Rol get otro => esSupervisor ? Rol.trabajador : Rol.supervisor;
 }
