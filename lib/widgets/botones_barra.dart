@@ -9,14 +9,14 @@ class BotonesBarra extends StatelessWidget {
         required this.rol,
         required this.modoOscuro,
         required this.onCambiarRol,
-        required this.VoidCallback
+        required this.onCambiarTema
     });
 
 
     final Rol rol;
     final bool modoOscuro;
     final VoidCallback onCambiarRol;
-    final VoidCallback;
+    final VoidCallback onCambiarTema;
 
     //porque lo del acerca de? y porque llamamamos aqui como a lo del build context o asi esto no lo entiendo
     void _acercaDe(BuildContext context) {
@@ -31,7 +31,7 @@ class BotonesBarra extends StatelessWidget {
                 "cada uno.",
           ),
         ],
-      )
+      );
     }
 
     @override
@@ -58,6 +58,6 @@ class BotonesBarra extends StatelessWidget {
             onPressed: () => _acercaDe(context),
           ),
         ],
-    );
-
+      );
+    }
 }
