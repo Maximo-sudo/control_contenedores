@@ -24,7 +24,6 @@ class _InicioScreenState extends State<InicioScreen> {
   int _pestana = 0;
   Rol _rol = Rol.trabajador;
 
-  final int _sinAutorizar = 1;
   final int _pendientes = 6;
 
   void _avisar(String mensaje) {
@@ -43,8 +42,7 @@ class _InicioScreenState extends State<InicioScreen> {
     final nombre = switch (_pestana) {
       0 => "Panel",
       1 => "Llegadas",
-      2 => "Terminal",
-      _ => "Historial",
+      _ => "Terminal",
     };
     return Center(
       child: Text(nombre, style: Theme.of(context).textTheme.headlineMedium),
@@ -68,7 +66,6 @@ class _InicioScreenState extends State<InicioScreen> {
       body: _cuerpo(),
       bottomNavigationBar: BarraInferior(
         pestana: _pestana,
-        sinAutorizar: _sinAutorizar,
         pendientes: _pendientes,
         onCambio: (i) => setState(() => _pestana = i),
       ),
