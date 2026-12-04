@@ -51,7 +51,7 @@ class BotonesBarra extends StatelessWidget {
             icon: Icon(modoOscuro ? Icons.light_mode : Icons.dark_mode),
             onPressed: onCambiarTema,
           ),
-          
+
           IconButton(
             tooltip: "Acerca de",
             icon: const Icon(Icons.info_outline),
