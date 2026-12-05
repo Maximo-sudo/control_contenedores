@@ -27,19 +27,14 @@ class BarraInferior extends StatelessWidget {
       onDestinationSelected: onCambio,
       destinations: [
         const NavigationDestination(
-          icon: Icon(Icons.dashboard_outlined),
-          selectedIcon: Icon(Icons.dashboard),
-          label: "Panel",
+          icon: Icon(Icons.warehouse_outlined),
+          selectedIcon: Icon(Icons.warehouse),
+          label: "Terminal",
         ),
         NavigationDestination(
           icon: _iconoConNumero(Icons.local_shipping_outlined, pendientes),
           selectedIcon: _iconoConNumero(Icons.local_shipping, pendientes),
           label: "Llegadas",
-        ),
-        const NavigationDestination(
-          icon: Icon(Icons.warehouse_outlined),
-          selectedIcon: Icon(Icons.warehouse),
-          label: "Terminal",
         ),
       ],
     );

@@ -18,22 +18,6 @@ class BotonesBarra extends StatelessWidget {
   final VoidCallback onCambiarRol;
   final VoidCallback onCambiarTema;
 
-
-  void _acercaDe(BuildContext context) {
-    showAboutDialog(
-      context: context,
-      applicationName: "Control de contenedores",
-      applicationVersion: "1.0.0 · Fase 1",
-      children: const [
-        Text(
-          "Control de los contenedores que llegan en un barco: qué se "
-              "espera, qué ha llegado, qué falta y cuáles no estaban en la "
-              "lista.",
-        ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -50,12 +34,6 @@ class BotonesBarra extends StatelessWidget {
           tooltip: modoOscuro ? "Tema claro" : "Tema oscuro",
           icon: Icon(modoOscuro ? Icons.light_mode : Icons.dark_mode),
           onPressed: onCambiarTema,
-        ),
-
-        IconButton(
-          tooltip: "Acerca de",
-          icon: const Icon(Icons.info_outline),
-          onPressed: () => _acercaDe(context),
         ),
       ],
     );

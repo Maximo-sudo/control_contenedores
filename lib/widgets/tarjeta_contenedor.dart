@@ -20,9 +20,6 @@ class TarjetaContenedor extends StatelessWidget {
   Widget build(BuildContext context) {
     final tipo = contenedor.tipo;
     final estado = contenedor.estado;
-    final textoEstado = contenedor.haLlegado
-        ? "${estado.nombre} · llegó a las ${contenedor.horaLlegadaTexto}"
-        : estado.nombre;
 
     return Card(
       child: ListTile(
@@ -41,10 +38,6 @@ class TarjetaContenedor extends StatelessWidget {
           children: [
             Flexible(child: MatriculaContenedor(contenedor: contenedor)),
           ],
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text("${tipo.nombre} · ${contenedor.pesoTexto}\n$textoEstado"),
         ),
         trailing: onRegistrarLlegada == null
             ? Icon(estado.icono, color: estado.color)

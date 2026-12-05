@@ -43,15 +43,6 @@ class Contenedor {
     return EstadoContenedor.recibido;
   }
 
-  String get motivoIncidencia {
-    if (danado && !precintoComprobado) {
-      return "Llegó dañado · Precinto sin comprobar";
-    }
-    if (danado) return "Llegó dañado";
-    if (!precintoComprobado) return "Precinto sin comprobar";
-    return "";
-  }
-
   Contenedor copyWith({
     TipoContenedor? tipo,
     String? buque,
