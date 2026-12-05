@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum Rol {
-  trabajador("Trabajador", "Maximo Vidal", Icons.eighteen_mp_outlined),
+  trabajador("Trabajador", "Maximo Vidal", Icons.engineering_outlined),
   supervisor("Supervisor", "Chema Alonso", Icons.admin_panel_settings_outlined);
 
   const Rol(this.nombre, this.persona, this.icono);
