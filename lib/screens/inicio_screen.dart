@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 // archivosPrograma
+import '../data/datos_locales.dart';
+import '../models/contenedor.dart';
 import '../models/rol.dart';
 import '../widgets/barra_inferior.dart';
 import '../widgets/botones_barra.dart';
+import '../widgets/lista_contenedores.dart';
 import '../widgets/titulo_app.dart';
 
 class InicioScreen extends StatefulWidget {
@@ -21,10 +24,16 @@ class InicioScreen extends StatefulWidget {
 }
 
 class _InicioScreenState extends State<InicioScreen> {
+  final List<Contenedor> _contenedores = List.of(contenedoresIniciales);
+
   int _pestana = 0;
   Rol _rol = Rol.trabajador;
 
-  final int _pendientes = 6;
+  List<Contenedor> get _pendientes =>
+      _contenedores.where((c) => !c.haLlegado).toList();
+
+  List<Contenedor> get _llegados =>
+      _contenedores.where((c) => c.haLlegado).toList();
 
   void _avisar(String mensaje) {
     ScaffoldMessenger.of(context)
@@ -38,15 +47,32 @@ class _InicioScreenState extends State<InicioScreen> {
     });
     _avisar("Ahora usas la app como ${_rol.nombre} (${_rol.persona})");
   }
-  Widget _cuerpo() {
-    final nombre = switch (_pestana) {
-      0 => "Panel",
-      1 => "Llegadas",
-      _ => "Terminal",
-    };
+
+  void _abrirDetalle(Contenedor contenedor) {
+    _avisar(
+      "${contenedor.matriculaConEspacios}: el detalle llega en el punto 4",
+    );
+  }
+
+  Widget _sinHacer(String nombre) {
     return Center(
       child: Text(nombre, style: Theme.of(context).textTheme.headlineMedium),
     );
+  }
+
+  Widget _cuerpo() {
+    final llegados = _llegados;
+
+    return switch (_pestana) {
+      0 => _sinHacer("Panel"),
+      1 => _sinHacer("Llegadas"),
+      _ => ListaContenedores(
+        contenedores: llegados,
+        titulo: "En la terminal (${llegados.length})",
+        mensajeVacio: "Todavía no ha llegado ningún contenedor.",
+        onTapContenedor: _abrirDetalle,
+      ),
+    };
   }
 
   @override
@@ -66,7 +92,7 @@ class _InicioScreenState extends State<InicioScreen> {
       body: _cuerpo(),
       bottomNavigationBar: BarraInferior(
         pestana: _pestana,
-        pendientes: _pendientes,
+        pendientes: _pendientes.length,
         onCambio: (i) => setState(() => _pestana = i),
       ),
     );
